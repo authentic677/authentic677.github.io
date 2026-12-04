@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>C语言静态库和动态库 | Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="创建静态库的过程通常包括以下几个步骤：  编写源代码：编写要包含在静态库中的C源文件。 编译为目标文件：将源代码编译为目标文件（.o）。 创建静态库：使用 ar 工具将目标文件打包成静态库（.a）。 使用静态库：在其他程序中链接和使用这个静态库。  示例演示1. 编写源代码假设你有两个源文件，分别是 foo.c 和 bar.c，内容如下： foo.c: 12345#include &lt;stdi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="C语言静态库和动态库">
+<meta property="og:url" content="http://example.com/2024/08/30/C%E8%AF%AD%E8%A8%80%E9%9D%99%E6%80%81%E5%BA%93%E5%92%8C%E5%8A%A8%E6%80%81%E5%BA%93/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="创建静态库的过程通常包括以下几个步骤：  编写源代码：编写要包含在静态库中的C源文件。 编译为目标文件：将源代码编译为目标文件（.o）。 创建静态库：使用 ar 工具将目标文件打包成静态库（.a）。 使用静态库：在其他程序中链接和使用这个静态库。  示例演示1. 编写源代码假设你有两个源文件，分别是 foo.c 和 bar.c，内容如下： foo.c: 12345#include &lt;stdi">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2024-08-30T02:38:13.000Z">
+<meta property="article:modified_time" content="2024-09-10T02:56:52.561Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-C语言静态库和动态库" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2024/08/30/C%E8%AF%AD%E8%A8%80%E9%9D%99%E6%80%81%E5%BA%93%E5%92%8C%E5%8A%A8%E6%80%81%E5%BA%93/" class="article-date">
+  <time class="dt-published" datetime="2024-08-30T02:38:13.000Z" itemprop="datePublished">2024-08-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      C语言静态库和动态库
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>创建静态库的过程通常包括以下几个步骤：</p>
+<ol>
+<li><strong>编写源代码</strong>：编写要包含在静态库中的C源文件。</li>
+<li><strong>编译为目标文件</strong>：将源代码编译为目标文件（<code>.o</code>）。</li>
+<li><strong>创建静态库</strong>：使用 <code>ar</code> 工具将目标文件打包成静态库（<code>.a</code>）。</li>
+<li><strong>使用静态库</strong>：在其他程序中链接和使用这个静态库。</li>
+</ol>
+<h3 id="示例演示"><a href="#示例演示" class="headerlink" title="示例演示"></a>示例演示</h3><h4 id="1-编写源代码"><a href="#1-编写源代码" class="headerlink" title="1. 编写源代码"></a>1. 编写源代码</h4><p>假设你有两个源文件，分别是 <code>foo.c</code> 和 <code>bar.c</code>，内容如下：</p>
+<p><strong>foo.c</strong>:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">foo</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;This is function foo.\n&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>bar.c</strong>:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">bar</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;This is function bar.\n&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-编译为目标文件"><a href="#2-编译为目标文件" class="headerlink" title="2. 编译为目标文件"></a>2. 编译为目标文件</h4><p>使用 <code>gcc</code> 将 <code>foo.c</code> 和 <code>bar.c</code> 编译为目标文件 <code>foo.o</code> 和 <code>bar.o</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gcc -c foo.c -o foo.o</span><br><span class="line">gcc -c bar.c -o bar.o</span><br></pre></td></tr></table></figure>
+
+<h4 id="3-创建静态库"><a href="#3-创建静态库" class="headerlink" title="3. 创建静态库"></a>3. 创建静态库</h4><p>使用 <code>ar</code> 工具将编译好的目标文件 <code>foo.o</code> 和 <code>bar.o</code> 打包成静态库 <code>libmylib.a</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ar rcs mylib.a foo.o bar.o</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>r</code> 表示插入文件到库中。</li>
+<li><code>c</code> 表示创建库文件。</li>
+<li><code>s</code> 表示创建索引（这个对性能优化有帮助）。</li>
+</ul>
+<p>这将创建一个名为 <code>mylib.a</code> 的静态库文件。</p>
+<h4 id="4-使用静态库"><a href="#4-使用静态库" class="headerlink" title="4. 使用静态库"></a>4. 使用静态库</h4><p>现在，你可以在另一个 C 程序中使用这个静态库。</p>
+<p>假设你有一个 <code>main.c</code> 文件：</p>
+<p><strong>main.c</strong>:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">void</span> <span class="title function_">foo</span><span class="params">()</span>;</span><br><span class="line"><span class="type">void</span> <span class="title function_">bar</span><span class="params">()</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    foo();</span><br><span class="line">    bar();</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>编译并链接这个程序时，指定静态库的路径：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gcc main.c -L. -l:mylib.a -o main</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>-L.</code> 表示库文件所在的目录是当前目录。</li>
+<li><code>-l:mylib.a</code> 表示链接 <code>mylib.a</code> 静态库。</li>
+</ul>
+<p>运行生成的可执行文件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">./main</span><br></pre></td></tr></table></figure>
+
+<p>输出应为：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">This is function foo.</span><br><span class="line">This is function bar.</span><br></pre></td></tr></table></figure>
+
+<h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p>以上演示了如何创建并使用一个静态库。静态库的优势在于它们可以在编译时链接到程序中，从而减少了程序在运行时对外部库的依赖。</p>
+<p>创建和使用动态库（也称为共享库）通常涉及以下几个步骤：</p>
+<ol>
+<li><strong>编写源代码</strong>：编写要包含在动态库中的C源文件。</li>
+<li><strong>编译为目标文件</strong>：将源代码编译为目标文件，并指定生成共享库的选项。</li>
+<li><strong>创建动态库</strong>：将目标文件打包成动态库（<code>.so</code> 文件）。</li>
+<li><strong>使用动态库</strong>：在其他程序中链接和使用这个动态库。</li>
+</ol>
+<h3 id="示例演示-1"><a href="#示例演示-1" class="headerlink" title="示例演示"></a>示例演示</h3><h4 id="1-编写源代码-1"><a href="#1-编写源代码-1" class="headerlink" title="1. 编写源代码"></a>1. 编写源代码</h4><p>假设你有两个源文件，分别是 <code>foo.c</code> 和 <code>bar.c</code>，内容如下：</p>
+<p><strong>foo.c</strong>:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">foo</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;This is function foo.\n&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><strong>bar.c</strong>:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">bar</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;This is function bar.\n&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-编译为目标文件-1"><a href="#2-编译为目标文件-1" class="headerlink" title="2. 编译为目标文件"></a>2. 编译为目标文件</h4><p>使用 <code>gcc</code> 编译源文件并生成位置无关代码（Position Independent Code, PIC），这是动态库的要求：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gcc -fPIC -c foo.c -o foo.o</span><br><span class="line">gcc -fPIC -c bar.c -o bar.o</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>-fPIC</code> 选项生成位置无关代码，使得代码可以在动态库中被加载到任意内存地址。</li>
+</ul>
+<h4 id="3-创建动态库"><a href="#3-创建动态库" class="headerlink" title="3. 创建动态库"></a>3. 创建动态库</h4><p>使用 <code>gcc</code> 将目标文件打包成共享库 <code>libmylib.so</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gcc -shared -o mylib.so foo.o bar.o</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>-shared</code> 选项告诉 <code>gcc</code> 生成一个共享库。</li>
+</ul>
+<p>这将创建一个名为 <code>mylib.so</code> 的动态库文件。</p>
+<h4 id="4-使用动态库"><a href="#4-使用动态库" class="headerlink" title="4. 使用动态库"></a>4. 使用动态库</h4><p>现在，你可以在另一个 C 程序中使用这个动态库。</p>
+<p>假设你有一个 <code>main.c</code> 文件：</p>
+<p><strong>main.c</strong>:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">void</span> <span class="title function_">foo</span><span class="params">()</span>;</span><br><span class="line"><span class="type">void</span> <span class="title function_">bar</span><span class="params">()</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> &#123;</span><br><span class="line">    foo();</span><br><span class="line">    bar();</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>编译并链接这个程序时，指定动态库的路径：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gcc main.c -L. -lmylib -o main</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>-L.</code> 表示库文件所在的目录是当前目录。</li>
+<li><code>-l:mylib.so</code> 表示链接 <code>mylib.so</code> 动态库。</li>
+</ul>
+<p>运行生成的可执行文件时，需要确保动态库能被找到。在运行时，可以通过设置 <code>LD_LIBRARY_PATH</code> 环境变量来指定动态库所在的路径：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> LD_LIBRARY_PATH=.:<span class="variable">$LD_LIBRARY_PATH</span></span><br><span class="line">./main</span><br></pre></td></tr></table></figure>
+
+<p>输出应为：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">This is function foo.</span><br><span class="line">This is function bar.</span><br></pre></td></tr></table></figure>
+
+<h3 id="总结-1"><a href="#总结-1" class="headerlink" title="总结"></a>总结</h3><p>以上演示了如何创建并使用一个动态库。动态库的优势在于它们在运行时加载，可以减少可执行文件的体积，并允许库的更新而无需重新编译程序。不过，使用动态库时需要注意库路径的设置，以确保程序能够找到并加载库。</p>
+<p>提示：</p>
+<p>形如这种gcc main.c -L. -l:mylib.a -o main的链接静态库编译的代码，main源文件一定要在前面，不能放在最后，如果放在最后，链接时链接器ld.exe会提示undefined reference错误，即找不到库函数定义。因为它的工作过程是这样的，当解析man.c文件时会发现未解析的符号，会记住这个符号，后面看到 -l:mylib.a链接了库文件，看看这个库文件中是否有之前未解析的符号，如果有就复制库文件函数代码，然后取消记住这个符号，最终如果没有剩余任何未解析符号，则成功，否则报有未解析的符号的错误。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2024/08/30/C%E8%AF%AD%E8%A8%80%E9%9D%99%E6%80%81%E5%BA%93%E5%92%8C%E5%8A%A8%E6%80%81%E5%BA%93/" data-id="cuidTNNmisFbTBcMYSqZIqYZM" data-title="C语言静态库和动态库" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2024/08/30/EGE%E5%BA%93%E7%9A%84%E4%BD%BF%E7%94%A8/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Newer</strong>
+      <div class="article-nav-title">
+        
+          EGE库的使用
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2024/08/25/C%E8%AF%AD%E8%A8%80Linux%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">C语言Linux系统调用</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/09/">September 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/08/">August 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/07/">July 2024</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/04/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2024/09/08/halo%E7%9A%84%E4%BD%BF%E7%94%A8/">halo的使用</a>
+          </li>
+        
+          <li>
+            <a href="/2024/09/05/%E5%BE%AE%E5%8D%9Aweb%E6%8E%A5%E5%8F%A3%E5%88%86%E6%9E%90/">微博web接口分析</a>
+          </li>
+        
+          <li>
+            <a href="/2024/09/01/%E5%BD%92%E6%A1%A3%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F/">归档文件格式</a>
+          </li>
+        
+          <li>
+            <a href="/2024/08/31/FHS/">FHS</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

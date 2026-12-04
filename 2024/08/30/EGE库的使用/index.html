@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>EGE库的使用 | Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="EGE是一个基于C++语言的针对Windows平台的图形库 官网：https:&#x2F;&#x2F;xege.org&#x2F; 下面演示如何在Windows上Getting Started 首先下载编译工具，这里使用MinGW，官网是：MinGW-w64，在这上面找到w64devkit，下载它，它最终会是一个目录，其bin目录下存放了gcc、g++等编译工具，还有一些常用的linux命令工具，如ls、nc，为方便使用这些工">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EGE库的使用">
+<meta property="og:url" content="http://example.com/2024/08/30/EGE%E5%BA%93%E7%9A%84%E4%BD%BF%E7%94%A8/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="EGE是一个基于C++语言的针对Windows平台的图形库 官网：https:&#x2F;&#x2F;xege.org&#x2F; 下面演示如何在Windows上Getting Started 首先下载编译工具，这里使用MinGW，官网是：MinGW-w64，在这上面找到w64devkit，下载它，它最终会是一个目录，其bin目录下存放了gcc、g++等编译工具，还有一些常用的linux命令工具，如ls、nc，为方便使用这些工">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2024-08-30T09:19:53.000Z">
+<meta property="article:modified_time" content="2024-09-10T02:56:52.562Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-EGE库的使用" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2024/08/30/EGE%E5%BA%93%E7%9A%84%E4%BD%BF%E7%94%A8/" class="article-date">
+  <time class="dt-published" datetime="2024-08-30T09:19:53.000Z" itemprop="datePublished">2024-08-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      EGE库的使用
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>EGE是一个基于C++语言的针对Windows平台的图形库</p>
+<p>官网：<a target="_blank" rel="noopener" href="https://xege.org/">https://xege.org/</a></p>
+<p>下面演示如何在Windows上Getting Started</p>
+<p>首先下载编译工具，这里使用MinGW，官网是：<a target="_blank" rel="noopener" href="https://www.mingw-w64.org/">MinGW-w64</a>，在这上面找到w64devkit，下载它，它最终会是一个目录，其bin目录下存放了gcc、g++等编译工具，还有一些常用的linux命令工具，如ls、nc，为方便使用这些工具，添加路径到PATH环境变量</p>
+<blockquote>
+<p>如果不添加PATH环境变量，当用gcc、g++编译时会出现问题，提示找不到文件之类的错误</p>
+</blockquote>
+<p>添加环境变量后，windows上使用如下命令验证gcc、g++命令是来自刚刚配置的目录</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">where gcc</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">where</span> g++</span><br></pre></td></tr></table></figure>
+
+<p>接下来下载EGE库，从它的官网上找到下载链接下载，最终也是一个目录，进入后，include目录是这个库的头文件，lib目录是这个库的静态库文件，它分为好几个版本，这里选择mingw64&#x2F;mingw-w64-gcc-8.1.0-x86_64这个目录下的静态库文件</p>
+<p>然后可以新建项目目录了，在项目目录下新建源码文件main.cpp，内容如下</p>
+<figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;graphics.h&gt;</span>					<span class="comment">//包含EGE的头文件</span></span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="built_in">initgraph</span>(<span class="number">640</span>, <span class="number">480</span>);				<span class="comment">//初始化图形界面</span></span><br><span class="line"></span><br><span class="line">    <span class="built_in">setcolor</span>(<span class="built_in">EGERGB</span>(<span class="number">0xFF</span>, <span class="number">0x0</span>, <span class="number">0x0</span>));	<span class="comment">//设置绘画颜色为红色</span></span><br><span class="line"></span><br><span class="line">    <span class="built_in">setbkcolor</span>(WHITE);					<span class="comment">//设置背景颜色为白色</span></span><br><span class="line"></span><br><span class="line">    <span class="built_in">circle</span>(<span class="number">320</span>, <span class="number">240</span>, <span class="number">100</span>);				<span class="comment">//画圆</span></span><br><span class="line"></span><br><span class="line">    <span class="built_in">getch</span>();							<span class="comment">//暂停，等待键盘按键</span></span><br><span class="line"></span><br><span class="line">    <span class="built_in">closegraph</span>();						<span class="comment">//关闭图形界面</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>将EGE库的头文件目录，即include目录，还有库文件，即libgraphics.a，复制到项目目录的根目录下</p>
+<p>然后运行以下命令进行编译</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">g++ main.cpp -Iinclude -L. -lgraphics -lgdi32 -lgdiplus</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><p><code>-Iinclude</code>告诉编译器项目中第三方库，即EGE，头文件的存放目录，分为两个部分-I和include</p>
+</li>
+<li><p><code>-L.</code>告诉编译器项目中第三方库，即EGE，静态库文件的存放目录，分为两个部分-L和.</p>
+</li>
+<li><p><code>-lgraphics</code>告诉编译器链接，分为两个部分，-l和graphics，实际的库文件名称是libgraphics.a，这里不需要lib前缀和.a文件后缀</p>
+</li>
+<li><p><code>-lgdi32 -lgdiplus</code>这两个要链接的库是EGE库所依赖的库文件，它们是编译器自带的库</p>
+</li>
+</ul>
+<p>然后可看到输出文件，运行效果是会画一个红色线条的空心圆，背景是白色</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2024/08/30/EGE%E5%BA%93%E7%9A%84%E4%BD%BF%E7%94%A8/" data-id="cuidLg1jKA9hOZdpKOTF2tu_-" data-title="EGE库的使用" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2024/08/31/FHS/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Newer</strong>
+      <div class="article-nav-title">
+        
+          FHS
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2024/08/30/C%E8%AF%AD%E8%A8%80%E9%9D%99%E6%80%81%E5%BA%93%E5%92%8C%E5%8A%A8%E6%80%81%E5%BA%93/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">C语言静态库和动态库</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/09/">September 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/08/">August 2024</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/07/">July 2024</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/04/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/2024/09/08/halo%E7%9A%84%E4%BD%BF%E7%94%A8/">halo的使用</a>
+          </li>
+        
+          <li>
+            <a href="/2024/09/05/%E5%BE%AE%E5%8D%9Aweb%E6%8E%A5%E5%8F%A3%E5%88%86%E6%9E%90/">微博web接口分析</a>
+          </li>
+        
+          <li>
+            <a href="/2024/09/01/%E5%BD%92%E6%A1%A3%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F/">归档文件格式</a>
+          </li>
+        
+          <li>
+            <a href="/2024/08/31/FHS/">FHS</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
